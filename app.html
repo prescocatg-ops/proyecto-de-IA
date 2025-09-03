@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prescocat · Asesor de Raza (Demo HTML)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind desde CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    .chip { @apply text-xs px-2 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-sky-50 to-white text-slate-900">
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto px-5 pt-6 pb-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Logo: usa logo-prescocat.png si existe; si no, fallback SVG azul -->
+        <img
+          src="logo-prescocat.png"
+          alt="Prescocat"
+          class="h-12 w-12 object-contain rounded-lg border border-sky-200 bg-white"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<?xml version=&quot;1.0&quot;?><svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22512%22 height=%22512%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22white%22/><rect x=%2240%22 y=%22180%22 width=%22432%22 height=%22152%22 fill=%22none%22 stroke=%22%230ea5e9%22 stroke-width=%228%22/><text x=%2250%25%22 y=%2252%25%22 text-anchor=%22middle%22 font-size=%2242%22 fill=%22%230ea5e9%22 font-family=%22Arial%22>Prescocat</text></svg>'"
+        />
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold">Prescocat · Asesor de Raza</h1>
+          <p class="text-slate-600 text-sm">Decide según tiempo, presupuesto, espacio y temperamento.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="#disponibles" class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50">🔎 Ver disponibles</a>
+        <a href="https://wa.me/573233206758?text=Hola%20Prescocat%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20mi%20gatito"
+           class="rounded-xl px-4 py-2 bg-sky-600 text-white hover:bg-sky-700">💬 WhatsApp</a>
+        <a href="https://prescocat.com" target="_blank" rel="noreferrer"
+           class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50">🌐 Visitar web</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 px-5 pb-16">
+    <!-- Formulario (maqueta funcional básica) -->
+    <section class="bg-white rounded-2xl shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Cuestionario familiar</h2>
+
+      <div class="mb-5">
+        <div class="flex items-baseline justify-between">
+          <label class="font-medium text-slate-800">Soporte emocional (<span id="valSoporte">3</span>/5)</label>
+          <span class="text-xs text-slate-500">1 = poco, 5 = mucho</span>
+        </div>
+        <input id="soporte" type="range" min="1" max="5" value="3" class="w-full accent-sky-600"
+               oninput="document.getElementById('valSoporte').textContent=this.value">
+      </div>
+
+      <div class="mb-5">
+        <label class="block font-medium text-slate-800">Personalidad buscada</label>
+        <select id="personalidad" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+          <option selected>Equilibrado</option>
+          <option>Muy tranquilo</option>
+          <option>Muy activo</option>
+        </select>
+      </div>
+
+      <div class="mb-5">
+        <div class="flex items-baseline justify-between">
+          <label class="font-medium text-slate-800">Tiempo disponible (<span id="valTiempo">3</span>/5)</label>
+          <span class="text-xs text-slate-500">incluye juego y grooming</span>
+        </div>
+        <input id="tiempo" type="range" min="1" max="5" value="3" class="w-full accent-sky-600"
+               oninput="document.getElementById('valTiempo').textContent=this.value">
+      </div>
+
+      <div class="mb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-medium text-slate-800">Presupuesto</label>
+          <select id="presupuesto" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <option>Bajo</option>
+            <option selected>Medio</option>
+            <option>Alto</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-800">Espacio</label>
+          <select id="espacio" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <option>Poco</option>
+            <option selected>Medio</option>
+            <option>Amplio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-medium text-slate-800">Temperamento</label>
+          <select id="temperamento" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <option selected>Afectuoso</option>
+            <option>Más independiente</option>
+            <option>Muy juguetón</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-800">Alergias en el hogar</label>
+          <select id="alergia" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <option selected>Ninguna</option>
+            <option>Leve</option>
+            <option>Moderada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label class="block font-medium text-slate-800">¿Qué buscas principalmente?</label>
+        <select id="preferencia" class="w-full rounded-xl border p-2 mt-2 border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-300">
+          <option selected>Compañía y calma</option>
+          <option>Juego y actividad</option>
+          <option>Equilibrio</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50"
+                onclick="reiniciar()">Reiniciar</button>
+        <button class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50"
+                onclick="compartir()">Compartir respuestas</button>
+      </div>
+    </section>
+
+    <!-- Recomendaciones + CTA Ver disponibles -->
+    <section class="bg-white rounded-2xl shadow p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-semibold">Recomendación personalizada</h2>
+        <a href="#disponibles" class="rounded-xl px-3 py-2 border border-sky-300 text-sky-700 text-sm hover:bg-sky-50">🔎 Ver disponibles</a>
+      </div>
+
+      <!-- Tarjeta 1 -->
+      <div class="border rounded-xl p-4 mb-3 border-sky-100">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-semibold">Ragdoll</h3>
+            <p class="text-sm text-slate-600">Gato mimoso y familiar. Ideal si buscas calma.</p>
+            <div class="mt-2 flex gap-2 flex-wrap">
+              <span class="chip">muy dócil</span>
+              <span class="chip">súper cariñoso</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-bold text-sky-700">95</div>
+            <div class="text-xs text-slate-500">/100</div>
+          </div>
+        </div>
+        <div class="mt-3 flex gap-2">
+          <a href="https://wa.me/573233206758?text=Quiero%20conocer%20gatitos%20Ragdoll"
+             class="rounded-xl px-4 py-2 bg-sky-600 text-white hover:bg-sky-700">Agendar visita</a>
+          <a href="#disponibles" class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50">Ver disponibles</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="border rounded-xl p-4 mb-3 border-sky-100">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-semibold">Siberiano</h3>
+            <p class="text-sm text-slate-600">Apto para alérgicos, activo y sociable.</p>
+            <div class="mt-2 flex gap-2 flex-wrap">
+              <span class="chip">hipoalergénico</span>
+              <span class="chip">juguetón</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-bold text-sky-700">80</div>
+            <div class="text-xs text-slate-500">/100</div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <a href="#disponibles" class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50">Ver disponibles</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="border rounded-xl p-4 mb-3 border-sky-100">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-semibold">Persa</h3>
+            <p class="text-sm text-slate-600">Sereno, requiere cepillado frecuente.</p>
+            <div class="mt-2 flex gap-2 flex-wrap">
+              <span class="chip">muy tranquilo</span>
+              <span class="chip">alto grooming</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-bold text-sky-700">70</div>
+            <div class="text-xs text-slate-500">/100</div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <a href="#disponibles" class="rounded-xl px-4 py-2 border border-sky-300 text-sky-700 hover:bg-sky-50">Ver disponibles</a>
+        </div>
+      </div>
+
+      <!-- Sección Disponibles -->
+      <div id="disponibles" class="mt-8">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-lg">Gatitos disponibles</h3>
+          <a href="https://wa.me/573233206758?text=Hola%20Prescocat%2C%20%C2%BFqu%C3%A9%20gatitos%20hay%20disponibles%3F"
+             class="px-3 py-2 rounded-lg bg-sky-600 text-white text-sm hover:bg-sky-700">✅ Consultar disponibles</a>
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-3 mt-3">
+          <li class="border rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <div class="font-medium">Nala · Ragdoll</div>
+              <div class="text-xs text-slate-500">4 meses · $1800</div>
+            </div>
+            <button class="px-3 py-1 rounded-lg bg-green-600 text-white text-sm hover:bg-green-700">✅ Disponible</button>
+          </li>
+          <li class="border rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <div class="font-medium">Milo · Siberiano</div>
+              <div class="text-xs text-slate-500">5 meses · $2200</div>
+            </div>
+            <button class="px-3 py-1 rounded-lg bg-gray-400 text-white text-sm" disabled>❌ No disponible</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-5 pb-10 text-xs text-slate-500">
+    © 2025 Prescocat · Prototipo de asesor virtual para familias.
+  </footer>
+
+  <!-- JS mínimo para compartir/copiar -->
+  <script>
+    function leerForm() {
+      return {
+        soporte: document.getElementById('soporte').value,
+        personalidad: document.getElementById('personalidad').value,
+        tiempo: document.getElementById('tiempo').value,
+        presupuesto: document.getElementById('presupuesto').value,
+        espacio: document.getElementById('espacio').value,
+        temperamento: document.getElementById('temperamento').value,
+        alergia: document.getElementById('alergia').value,
+        preferencia: document.getElementById('preferencia').value,
+      };
+    }
+    function reiniciar() {
+      document.getElementById('soporte').value = 3;
+      document.getElementById('valSoporte').textContent = 3;
+      document.getElementById('personalidad').value = 'Equilibrado';
+      document.getElementById('tiempo').value = 3;
+      document.getElementById('valTiempo').textContent = 3;
+      document.getElementById('presupuesto').value = 'Medio';
+      document.getElementById('espacio').value = 'Medio';
+      document.getElementById('temperamento').value = 'Afectuoso';
+      document.getElementById('alergia').value = 'Ninguna';
+      document.getElementById('preferencia').value = 'Compañía y calma';
+      alert('Formulario reiniciado ✅');
+    }
+    async function compartir() {
+      const data = leerForm();
+      const text = 'Mi asesor Prescocat\\n\\n' + JSON.stringify(data, null, 2);
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'Prescocat', text, url: location.href });
+          return;
+        }
+      } catch(e) { /* si share falla, sigue con copy */ }
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Texto copiado al portapapeles ✅');
+      } catch(e) {
+        const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'prescocat-respuestas.txt'; a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+  </script>
+</body>
+</html>
